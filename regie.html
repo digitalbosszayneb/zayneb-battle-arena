@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Régie — ZAYNEB BATTLE ARENA</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="arena.css">
+</head>
+<body class="regie">
+<div class="regie-wrap">
+  <h1>🎛️ Régie — ZAYNEB BATTLE ARENA</h1>
+  <p class="sub">Le jeu tourne <b>tout seul</b> : le pilote automatique envoie en continu commentaires G/B, likes et cadeaux — chaque cadeau pousse son équipe (Rose → Girls, Donut → Boys…). La régie sert à déclencher ponctuellement un cadeau ou à régler le son. Diffusion : onglet <b>/</b> (sans <code>?regie</code>).</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>🎁 Cadeaux TikTok</h2>
+      <div class="btns" id="gift-presets"></div>
+      <label style="display:block;margin-top:12px">Pseudo du supporter
+        <input type="text" id="gift-user" placeholder="Ex : lea_92 (vide = aléatoire)"></label>
+      <label style="display:block">URL photo de profil (optionnel)
+        <input type="text" id="gift-avatar" placeholder="https://…"></label>
+      <p><b>L’équipe est fixée par le cadeau</b> (bouton rose = Girls, bouton bleu = Boys). Paliers : 1–9💎 simple ×1 · 10–19💎 puissante ×1 · 20–49💎 double ×2 · 50–99💎 combo ×3 · 100–199💎 électrique ×5 · 200–499💎 élémentaire ×10 · 500💎+ légendaire ×20.</p>
+    </section>
+
+    <section class="card">
+      <h2>💬 Commentaires &amp; likes</h2>
+      <div class="btns">
+        <button class="pink" id="btn-comment-g">Commentaire G</button>
+        <button class="blue" id="btn-comment-b">Commentaire B</button>
+        <button id="btn-follow">Nouveau follower ✨</button>
+      </div>
+      <label style="display:block;margin-top:12px">Nombre de likes
+        <input type="text" id="like-count" value="25"></label>
+      <label style="display:block">Équipe
+        <select id="like-team"><option value="auto">Aléatoire</option><option value="girls">💗 Girls</option><option value="boys">💙 Boys</option></select></label>
+      <button class="pink" id="btn-likes">Envoyer les likes ❤️</button>
+      <h2 style="margin-top:18px">💥 Actions spectaculaires</h2>
+      <div class="btns">
+        <button class="gold" id="btn-boom-g">Légendaire → Girls</button>
+        <button class="gold" id="btn-boom-b">Légendaire → Boys</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚙️ Réglages</h2>
+      <label class="row">Multiplicateur global <input type="range" id="set-mult" min="1" max="5" step="1"> <b id="mult-val">×1</b></label>
+      <label class="row">Volume général <input type="range" id="vol-master" min="0" max="1" step="0.05"></label>
+      <label class="row">Volume musique <input type="range" id="vol-music" min="0" max="1" step="0.05"></label>
+      <label class="row">Durée de manche (s)
+        <select id="round-sec" style="width:auto;margin:0">
+          <option value="45">45 s</option><option value="90">90 s</option><option value="150">2 min 30</option><option value="300">5 min</option>
+        </select></label>
+      <div class="btns" style="margin-top:10px">
+        <button id="btn-auto" class="on">🤖 Simulations automatiques ON</button>
+        <button id="btn-sound">Activer le son 🔊</button>
+        <button id="btn-mute">Muet</button>
+      </div>
+      <p>🤖 Par défaut, le pilote automatique anime la diffusion tout seul (commentaires G/B, likes, cadeaux). <b>Pour un vrai live TikTok, coupez-le ici</b> — ou ouvrez la diffusion avec <code>?live=1</code> : plus aucun spectateur simulé, seules les vraies interactions compteront. Le son démarre au premier clic dans la fenêtre de diffusion (politique des navigateurs).</p>
+    </section>
+
+    <section class="card">
+      <h2>🔌 Relais TikTok (Euler Stream / TikFinity)</h2>
+      <p>Le jeu fonctionne sans connexion. Plus tard, lancez un relais WebSocket local qui traduit les événements Euler Stream ou TikFinity vers le format décrit dans <code>events.js</code>, puis connectez-le ici. Le format accepté : <code>{"type":"gift","user":"pseudo","gift":"Lion","diamonds":299,"team":"girls"}</code>.</p>
+      <input type="text" id="relay-url" placeholder="ws://localhost:8765">
+      <button id="btn-relay" class="blue">Connecter le relais</button>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:14px">
+    <h2>📋 Journal de régie</h2>
+    <div id="regie-log"></div>
+  </section>
+  <p class="sub" style="margin-top:12px">Diffusion plein écran : ouvrez <code>/</code> dans l’onglet de capture OBS/TikTok Studio — aucun bouton n’y est visible. Fenêtre verticale 9:16 automatique.</p>
+</div>
+<script type="module" src="regie.js"></script>
+</body>
+</html>

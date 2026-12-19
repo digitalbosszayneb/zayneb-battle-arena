@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZAYNEB BATTLE ARENA – Girls vs Boys</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="arena.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="broadcast live">
+  <div id="stage">
+    <canvas id="scene" aria-label="Arène de combat 3D Girls contre Boys"></canvas>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <header id="hud">
+      <div class="team girls"><span class="tname">💗 GIRLS</span><strong id="score-g">0</strong><div class="hpbar"><i id="hp-g"></i></div></div>
+      <div id="center-hud">
+        <div id="title">ZAYNEB BATTLE ARENA</div>
+        <div id="round">MANCHE 1 · <span id="timer">1:30</span></div>
+        <div id="territory"><i id="bar-g"></i><i id="bar-b"></i></div>
+      </div>
+      <div class="team boys"><span class="tname">💙 BOYS</span><strong id="score-b">0</strong><div class="hpbar"><i id="hp-b"></i></div></div>
+    </header>
+
+    <div id="vs">VS</div>
+    <div id="announce" aria-live="polite"></div>
+    <div id="banner"></div>
+    <div id="supporter-card" hidden>
+      <div class="avatar" id="sc-avatar">Z</div>
+      <div><div id="sc-user">@supporter</div><div id="sc-gift">Cadeau</div></div>
+      <div id="sc-mult">×1</div>
+    </div>
+    <div id="feed"></div>
+    <div id="board">
+      <h3>🏆 TOP SUPPORTERS</h3>
+      <ol id="leaders"><li>En attente de supporters…</li></ol>
+    </div>
+    <button id="fs-toggle" type="button" aria-label="Plein écran" title="Plein écran">⛶</button>
+    <div id="hint" hidden></div>
+    <div id="fallback" hidden><h2>⚠️ La 3D n’a pas pu démarrer</h2><p>Ce jeu nécessite WebGL. Réessayez sur un navigateur récent.</p><button type="button" onclick="location.reload()">↻ Réessayer</button></div>
+  </div>
+  <script type="module" src="arena.js"></script>
+</body>
+</html>
